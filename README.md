@@ -94,7 +94,8 @@ Quick demonstration for judges and evaluators:
    ollama pull gemma3:4b
    ollama serve
    ```
-   **Status**: ✅ Fully integrated with retry logic and error handling
+- Start Ollama and confirm curl http://localhost:11434/api/tags works.
+- **Status**: ✅ Fully integrated with retry logic and error handling
 
 2. **ComfyUI with BRIA API** (for FIBO image generation)
    ```bash
@@ -115,7 +116,8 @@ Quick demonstration for judges and evaluators:
    # Run ComfyUI
    python main.py --listen 0.0.0.0 --port 8188
    ```
-   **Status**: ✅ Advanced BRIA nodes integrated (Text2ImageBaseNode)
+- Start ComfyUI with BRIA nodes and confirm curl http://localhost:8188/system_stats works.
+- **Status**: ✅ Advanced BRIA nodes integrated (Text2ImageBaseNode)
 
 3. **BRIA API Key** (for FIBO access)
    - Get your API key from: https://bria.ai/
@@ -126,8 +128,8 @@ Quick demonstration for judges and evaluators:
 
 ```bash
 # Clone the repo
-git clone https://github.com/yourusername/productvision-studio
-cd productvision-studio
+git clone https://github.com/SachinRay-09/ProductVision-Studio.git
+cd ProductVision-Studio
 
 # Install dependencies
 npm install
@@ -145,7 +147,6 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000)
 
-**⚠️ Important**: Never commit your `.env.local` file. It contains your API keys and is gitignored for security.
 
 ---
 
@@ -288,7 +289,7 @@ NEXT_PUBLIC_COMFYUI_URL=http://localhost:8188
 OLLAMA_URL=http://localhost:11434
 ```
 
-### VRAM Optimization
+### VRAM Optimization (useful if using local FIBO model)
 
 The system is optimized for 6GB VRAM:
 - Sequential generation (one image at a time)
@@ -581,7 +582,7 @@ NEXT_PUBLIC_BRIA_API_KEY=your_bria_api_key_here
 
 - Gemma 3 by Google
 - ComfyUI by comfyanonymous
-- FIBO AI image generation
+- FIBO AI image generation by BRIA
 - shadcn/ui components
 
 ---
