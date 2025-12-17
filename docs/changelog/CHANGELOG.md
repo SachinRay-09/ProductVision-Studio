@@ -1,10 +1,19 @@
 # ProductVision Studio - Changelog
 
+## [Version 1.2] - 2025-12-17
+
+### ✅ Fix: Git merge conflict resolved
+
+- Removed committed Git merge conflict markers from source files.
+- Verified production build completes successfully and fixed a malformed jobs API conditional.
+- Ensured professional generation defaults and progress reporting are consistent.
+
 ## [Complete Application Update] - 2024-12-11
 
 ### 🎯 Major Features Completed
 
 #### 1. Professional Mode with Reference Images
+
 - **NEW MODE**: Complete professional generation workflow
 - Reference image upload with drag & drop
 - Advanced lighting presets (Studio, Dramatic, Natural)
@@ -15,12 +24,14 @@
 - BriaTailoredGen integration for professional results
 
 #### 2. Multi-Mode Generation System
+
 - **Simple Mode** (`/generate`): 12 variations (4 angles × 3 lighting)
 - **Professional Mode** (`/custom-generate`): Advanced controls with reference images
 - **Custom Mode** (`/custom-generate`): Free-form text input
 - **Admin Demo** (`/admin`): 3 random images for judge demonstrations
 
 #### 3. Award-Winning UI/UX Design
+
 - Premium SaaS aesthetics with glassmorphism effects
 - Animated gradient backgrounds and floating particles
 - Performance-optimized animations for low-end PCs
@@ -29,6 +40,7 @@
 - Progress rings and micro-interactions
 
 #### 4. Real-Time Progress Tracking
+
 - Accurate image counting for all modes
 - Live progress bars with ETA calculation
 - Phase indicators (Planning → VRAM → Generating)
@@ -36,6 +48,7 @@
 - Auto-recovery for stuck jobs
 
 #### 5. Enhanced Navigation & History
+
 - History page with all generation batches
 - Proper navigation flow (Generate button → /generate)
 - Home button for landing page access
@@ -45,12 +58,14 @@
 ### 🤖 AI System Improvements
 
 #### Gemma 3:4b Integration
+
 - Updated from gemma2:2b to gemma3:4b model
 - Retry logic (3 attempts before fallback)
 - Enhanced schema generation for all modes
 - Random prompt generation for admin demo
 
 #### BRIA AI Advanced Integration
+
 - Upgraded from Text2ImageHDNode to Text2ImageBaseNode
 - Preset system actually influences generation
 - Reference image pipeline working correctly
@@ -58,6 +73,7 @@
 - Comprehensive debugging system
 
 #### Multi-Agent Orchestration
+
 - Sequential VRAM management (Ollama → BRIA AI)
 - Proper job management for all 4 modes
 - Admin demo generates only 3 images (not 36)
@@ -66,6 +82,7 @@
 ### 🔧 Technical Enhancements
 
 #### Performance Optimizations
+
 - Reduced particle counts for low-end PCs
 - GPU acceleration with will-change properties
 - Performance detection hooks
@@ -73,6 +90,7 @@
 - Fixed hydration errors for smooth startup
 
 #### API Improvements
+
 - Schema preview endpoints for all modes
 - Regenerate schema functionality
 - Image serving from ComfyUI output directory
@@ -80,6 +98,7 @@
 - Proper error handling throughout
 
 #### Bug Fixes
+
 - Fixed progress tracker showing wrong image counts
 - Resolved navigation issues (Generate → /generate)
 - Fixed admin demo progress tracking
@@ -88,6 +107,7 @@
 - Resolved hydration errors on startup
 
 ### 📚 Complete Documentation Update
+
 - Updated README.md with current 4-mode system
 - Comprehensive setup guides for all components
 - User guide with all generation workflows
@@ -100,6 +120,7 @@
 ### 🎨 New Features
 
 #### 1. History Page (`/history`)
+
 - **NEW PAGE**: Complete history view of all generated batches
 - Grid layout with batch cards showing:
   - 8 preview thumbnails per batch
@@ -112,6 +133,7 @@
 - Responsive design (1-3 columns based on screen size)
 
 #### 2. View Results Button (Generate Page)
+
 - **MAJOR FIX**: Added prominent "View Full Results Gallery" button
 - Appears after generation completes
 - Large green gradient button with external link icon
@@ -119,6 +141,7 @@
 - Solves the issue of users not being able to navigate to results page
 
 #### 3. History Navigation Buttons
+
 - Added "History" button to all page headers:
   - Home page (`/`)
   - Generate page (`/generate`)
@@ -129,7 +152,9 @@
 ### 🔧 API Enhancements
 
 #### New Endpoints
+
 1. **GET `/api/jobs`**
+
    - Returns all jobs from storage
    - Sorted by creation date (newest first)
    - Used by history page
@@ -141,6 +166,7 @@
    - Caching headers for performance
 
 #### Enhanced Endpoints
+
 1. **GET `/api/jobs/[jobId]`**
    - Auto-recovery feature: scans ComfyUI output folder if job has no images
    - Updates job with found images automatically
@@ -149,12 +175,14 @@
 ### 🛠️ Backend Improvements
 
 #### Job Storage
+
 - Persistent storage in `.jobs/jobs.json`
 - Survives server restarts
 - Auto-loads on application start
 - Real-time updates during generation
 
 #### Image Recovery
+
 - **recover-job.js**: Script to rebuild job from existing images
 - **scan-images.js**: Script to scan and link images to jobs
 - Automatic recovery in API when job has no images
@@ -162,12 +190,14 @@
 ### 📱 UI/UX Improvements
 
 #### Navigation Flow
+
 - Clear navigation paths between all pages
 - Consistent header design across pages
 - Breadcrumb-style navigation with Back buttons
 - Quick access to History from anywhere
 
 #### Visual Feedback
+
 - Status indicators with icons and colors
 - Progress bars for in-progress generations
 - Loading states with spinners
@@ -175,6 +205,7 @@
 - Hover effects on interactive elements
 
 #### Responsive Design
+
 - Mobile-first approach
 - Breakpoints: mobile (1 col) → tablet (2 col) → desktop (3-4 col)
 - Stacked buttons on mobile, horizontal on desktop
@@ -183,6 +214,7 @@
 ### 🎯 User Experience Enhancements
 
 #### Before (Issues)
+
 - ❌ No way to navigate to results page after generation
 - ❌ No history of past generations
 - ❌ Had to remember job IDs from terminal
@@ -190,6 +222,7 @@
 - ❌ 404 errors on job endpoints
 
 #### After (Solutions)
+
 - ✅ Prominent "View Results" button after generation
 - ✅ Dedicated History page with all batches
 - ✅ Easy navigation between all pages
@@ -202,6 +235,7 @@
 ### 📊 Technical Details
 
 #### Files Modified
+
 - `app/page.tsx` - Added History button
 - `app/generate/page.tsx` - Added View Results button and History button
 - `app/results/[jobId]/page.tsx` - Added History button
@@ -209,6 +243,7 @@
 - `.gitignore` - Added `.jobs` folder
 
 #### Files Created
+
 - `app/history/page.tsx` - New history page
 - `app/api/jobs/route.ts` - Get all jobs endpoint
 - `app/api/images/[filename]/route.ts` - Image serving endpoint
@@ -219,6 +254,7 @@
 - `CHANGELOG.md` - This file
 
 #### No Changes To
+
 - Core generation logic (`lib/agents.ts`)
 - AI planning (`lib/ollama.ts`)
 - Image generation (`lib/comfyui.ts`)
@@ -228,6 +264,7 @@
 ### 🎨 Design System
 
 All enhancements follow existing design:
+
 - **Colors**: Blue/Purple/Indigo gradients
 - **Effects**: Glassmorphism (backdrop-blur + white/10)
 - **Animations**: Framer Motion transitions
@@ -251,6 +288,7 @@ All enhancements follow existing design:
 ### 🎉 Impact
 
 This update transforms ProductVision Studio from a functional prototype into a polished, user-friendly application with:
+
 - **Better Discoverability**: Users can find all features easily
 - **Improved Workflow**: Clear navigation and action paths
 - **Professional Feel**: Consistent, polished UI throughout
@@ -260,6 +298,7 @@ This update transforms ProductVision Studio from a functional prototype into a p
 ### 🔮 Future Enhancements (Not Implemented)
 
 Potential future improvements:
+
 - Actual ZIP download implementation
 - Image editing/cropping tools
 - Batch comparison view
@@ -286,6 +325,7 @@ ProductVision Studio is now a complete, production-ready application featuring:
 ### 🚀 Ready for Production
 
 The application is fully functional and ready for:
+
 - Hackathon demonstrations
 - Judge evaluations
 - Production deployment

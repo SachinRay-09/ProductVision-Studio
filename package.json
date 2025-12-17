@@ -1,12 +1,13 @@
 {
   "name": "productvision-studio",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check:conflicts": "git grep -n -E '^(<{7}|={7}|>{7})' && exit 1 || exit 0"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.8",
