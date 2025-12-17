@@ -1,23 +1,43 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ProgressTracker } from '@/components/ProgressTracker';
-import { GenerationModeToggle } from '@/components/GenerationModeToggle';
-import { ProfessionalGenerateForm } from '@/components/ProfessionalGenerateForm';
-import { SchemaPreview } from '@/components/SchemaPreview';
-import { Job, HealthStatus } from '@/lib/types';
-import { Camera, Sparkles, AlertCircle, CheckCircle2, History, ExternalLink, ArrowLeft, Plus, Minus, Eye } from 'lucide-react';
-import Link from 'next/link';
-import axios from 'axios';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ProgressTracker } from "@/components/ProgressTracker";
+import { GenerationModeToggle } from "@/components/GenerationModeToggle";
+import { ProfessionalGenerateForm } from "@/components/ProfessionalGenerateForm";
+import { SchemaPreview } from "@/components/SchemaPreview";
+import { Job, HealthStatus } from "@/lib/types";
+import {
+  Camera,
+  Sparkles,
+  AlertCircle,
+  CheckCircle2,
+  History,
+  ExternalLink,
+  ArrowLeft,
+  Plus,
+  Minus,
+  Eye,
+} from "lucide-react";
+import Link from "next/link";
+import axios from "axios";
+import { useRouter } from "next/navigation";
 
-const ASPECT_RATIOS = ['1:1', '4:3', '16:9', '3:4', '9:16'];
-const STYLES = ['Luxury', 'Minimalist', 'Food & Beverage', 'Casual', 'Professional', 'Artistic', 'Modern', 'Vintage'];
+const ASPECT_RATIOS = ["1:1", "4:3", "16:9", "3:4", "9:16"];
+const STYLES = [
+  "Luxury",
+  "Minimalist",
+  "Food & Beverage",
+  "Casual",
+  "Professional",
+  "Artistic",
+  "Modern",
+  "Vintage",
+];
 
 export default function CustomGeneratePage() {
   const router = useRouter();
@@ -25,20 +45,18 @@ export default function CustomGeneratePage() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [jobId, setJobId] = useState<string | null>(null);
   const [job, setJob] = useState<Job | null>(null);
-  const [generationMode, setGenerationMode] = useState<'simple' | 'professional'>('simple');
-  
+  const [generationMode, setGenerationMode] = useState<
+    "simple" | "professional"
+  >("simple");
+
   // Simple mode form state
-  const [prompt, setPrompt] = useState('');
+  const [prompt, setPrompt] = useState("");
   const [numImages, setNumImages] = useState(4);
-  const [aspectRatio, setAspectRatio] = useState('1:1');
+  const [aspectRatio, setAspectRatio] = useState("1:1");
   const [selectedStyles, setSelectedStyles] = useState<string[]>([]);
-  
+
   // Professional mode state
-<<<<<<< HEAD
   const [professionalNumImages, setProfessionalNumImages] = useState(4);
-=======
-  const [professionalNumImages, setProfessionalNumImages] = useState(1);
->>>>>>> 8df2db9 (Version 1 - Optimized)
 
   useEffect(() => {
     checkHealth();
@@ -54,12 +72,12 @@ export default function CustomGeneratePage() {
         const jobData: Job = response.data;
         setJob(jobData);
 
-        if (jobData.status === 'complete' || jobData.status === 'error') {
+        if (jobData.status === "complete" || jobData.status === "error") {
           setIsGenerating(false);
           clearInterval(interval);
         }
       } catch (error) {
-        console.error('Failed to fetch job:', error);
+        console.error("Failed to fetch job:", error);
       }
     }, 2000);
 
@@ -68,10 +86,10 @@ export default function CustomGeneratePage() {
 
   const checkHealth = async () => {
     try {
-      const response = await axios.get('/api/health');
+      const response = await axios.get("/api/health");
       setHealth(response.data);
     } catch (error) {
-      console.error('Health check failed:', error);
+      console.error("Health check failed:", error);
       setHealth({ ollama: false, comfyui: false, timestamp: Date.now() });
     }
   };
@@ -82,23 +100,22 @@ export default function CustomGeneratePage() {
   };
 
   const toggleStyle = (style: string) => {
-    setSelectedStyles(prev => 
-      prev.includes(style) 
-        ? prev.filter(s => s !== style)
-        : [...prev, style]
+    setSelectedStyles((prev) =>
+      prev.includes(style) ? prev.filter((s) => s !== style) : [...prev, style]
     );
   };
 
   // Simple mode schema preview state
   const [showSimplePreview, setShowSimplePreview] = useState(false);
   const [simplePreviewSchema, setSimplePreviewSchema] = useState<any>(null);
-  const [simpleSystemPrompt, setSimpleSystemPrompt] = useState<string>('');
-  const [simpleOllamaResponse, setSimpleOllamaResponse] = useState<string>('');
-  const [isGeneratingSimplePreview, setIsGeneratingSimplePreview] = useState(false);
+  const [simpleSystemPrompt, setSimpleSystemPrompt] = useState<string>("");
+  const [simpleOllamaResponse, setSimpleOllamaResponse] = useState<string>("");
+  const [isGeneratingSimplePreview, setIsGeneratingSimplePreview] =
+    useState(false);
 
   const handleSimplePreviewSchema = async () => {
     if (!prompt.trim()) {
-      alert('Please enter a prompt');
+      alert("Please enter a prompt");
       return;
     }
 
@@ -112,19 +129,25 @@ export default function CustomGeneratePage() {
         styles: selectedStyles,
       };
 
-      const response = await axios.post('/api/custom-generate/preview-schema', previewData);
-      
+      const response = await axios.post(
+        "/api/custom-generate/preview-schema",
+        previewData
+      );
+
       if (response.data.success) {
         setSimplePreviewSchema(response.data.schema);
-        setSimpleSystemPrompt(response.data.systemPrompt || '');
-        setSimpleOllamaResponse(response.data.ollamaResponse || '');
+        setSimpleSystemPrompt(response.data.systemPrompt || "");
+        setSimpleOllamaResponse(response.data.ollamaResponse || "");
         setShowSimplePreview(true);
       } else {
-        alert('Failed to generate schema preview: ' + response.data.error);
+        alert("Failed to generate schema preview: " + response.data.error);
       }
     } catch (error: any) {
-      console.error('Simple schema preview failed:', error);
-      alert('Failed to generate schema preview: ' + (error.response?.data?.error || error.message));
+      console.error("Simple schema preview failed:", error);
+      alert(
+        "Failed to generate schema preview: " +
+          (error.response?.data?.error || error.message)
+      );
     } finally {
       setIsGeneratingSimplePreview(false);
     }
@@ -144,70 +167,73 @@ export default function CustomGeneratePage() {
         styles: selectedStyles,
       };
 
-      const response = await axios.post('/api/custom-generate/regenerate-schema', regenerateData);
-      
+      const response = await axios.post(
+        "/api/custom-generate/regenerate-schema",
+        regenerateData
+      );
+
       if (response.data.success) {
         setSimplePreviewSchema(response.data.schema);
-        setSimpleSystemPrompt(response.data.systemPrompt || '');
-        setSimpleOllamaResponse(response.data.ollamaResponse || '');
+        setSimpleSystemPrompt(response.data.systemPrompt || "");
+        setSimpleOllamaResponse(response.data.ollamaResponse || "");
       } else {
-        throw new Error(response.data.error || 'Failed to regenerate schema');
+        throw new Error(response.data.error || "Failed to regenerate schema");
       }
     } catch (error: any) {
-      console.error('Simple schema regeneration failed:', error);
-      alert('Failed to regenerate schema: ' + (error.response?.data?.error || error.message));
+      console.error("Simple schema regeneration failed:", error);
+      alert(
+        "Failed to regenerate schema: " +
+          (error.response?.data?.error || error.message)
+      );
       throw error; // Re-throw to ensure proper error handling
     }
   };
 
   const startCustomGeneration = async (approvedSchema?: any) => {
     if (!prompt.trim()) {
-      alert('Please enter a prompt');
+      alert("Please enter a prompt");
       return;
     }
 
     setIsGenerating(true);
 
     try {
-      const response = await axios.post('/api/custom-generate', {
+      const response = await axios.post("/api/custom-generate", {
         prompt: prompt.trim(),
         numImages,
         aspectRatio,
         styles: selectedStyles,
-        approvedSchema: approvedSchema
+        approvedSchema: approvedSchema,
       });
 
       setJobId(response.data.jobId);
     } catch (error) {
-      console.error('Generation failed:', error);
+      console.error("Generation failed:", error);
       setIsGenerating(false);
-      alert('Generation failed. Please try again.');
+      alert("Generation failed. Please try again.");
     }
   };
 
   const startProfessionalGeneration = async (data: any) => {
     setIsGenerating(true);
-    
+
     // Extract numImages from professional data for progress tracking
-<<<<<<< HEAD
     const professionalImages = data.settings?.numImages || 4;
-=======
-    const professionalImages = data.settings?.numImages || 1;
->>>>>>> 8df2db9 (Version 1 - Optimized)
     setProfessionalNumImages(professionalImages);
 
     try {
-      const response = await axios.post('/api/generate/professional', data);
+      const response = await axios.post("/api/generate/professional", data);
       setJobId(response.data.jobId);
     } catch (error) {
-      console.error('Professional generation failed:', error);
+      console.error("Professional generation failed:", error);
       setIsGenerating(false);
-      alert('Professional generation failed. Please try again.');
+      alert("Professional generation failed. Please try again.");
     }
   };
 
   const isSystemReady = health?.ollama && health?.comfyui;
-  const canGenerate = isSystemReady && prompt.trim().length > 0 && !isGenerating;
+  const canGenerate =
+    isSystemReady && prompt.trim().length > 0 && !isGenerating;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-500 via-purple-500 to-indigo-600">
@@ -220,18 +246,26 @@ export default function CustomGeneratePage() {
         >
           <Link href="/generate" className="flex items-center gap-2">
             <Camera className="w-8 h-8 text-white" />
-            <h1 className="text-2xl font-bold text-white">ProductVision Studio</h1>
+            <h1 className="text-2xl font-bold text-white">
+              ProductVision Studio
+            </h1>
           </Link>
-          
+
           <div className="flex items-center gap-4">
             <Link href="/generate">
-              <Button variant="outline" className="gap-2 bg-white/10 border-white/20 text-white hover:bg-white/20">
+              <Button
+                variant="outline"
+                className="gap-2 bg-white/10 border-white/20 text-white hover:bg-white/20"
+              >
                 <ArrowLeft className="w-4 h-4" />
                 Back
               </Button>
             </Link>
             <Link href="/history">
-              <Button variant="outline" className="gap-2 bg-white/10 border-white/20 text-white hover:bg-white/20">
+              <Button
+                variant="outline"
+                className="gap-2 bg-white/10 border-white/20 text-white hover:bg-white/20"
+              >
                 <History className="w-4 h-4" />
                 History
               </Button>
@@ -259,7 +293,7 @@ export default function CustomGeneratePage() {
         />
 
         {/* Generation Forms */}
-        {generationMode === 'simple' ? (
+        {generationMode === "simple" ? (
           <motion.div
             key="simple"
             initial={{ opacity: 0, y: 20 }}
@@ -287,7 +321,8 @@ export default function CustomGeneratePage() {
                     disabled={isGenerating}
                   />
                   <p className="text-gray-300 text-sm mt-2">
-                    Describe your product in detail. Be specific about materials, colors, and style.
+                    Describe your product in detail. Be specific about
+                    materials, colors, and style.
                   </p>
                 </div>
 
@@ -306,7 +341,9 @@ export default function CustomGeneratePage() {
                       <Minus className="w-4 h-4" />
                     </Button>
                     <div className="flex-1 bg-white/10 rounded-lg p-4 text-center">
-                      <span className="text-white text-2xl font-bold">{numImages}</span>
+                      <span className="text-white text-2xl font-bold">
+                        {numImages}
+                      </span>
                     </div>
                     <Button
                       onClick={() => setNumImages(Math.min(12, numImages + 1))}
@@ -335,8 +372,8 @@ export default function CustomGeneratePage() {
                         disabled={isGenerating}
                         className={`${
                           aspectRatio === ratio
-                            ? 'bg-blue-500 hover:bg-blue-600'
-                            : 'bg-white/10 hover:bg-white/20'
+                            ? "bg-blue-500 hover:bg-blue-600"
+                            : "bg-white/10 hover:bg-white/20"
                         }`}
                       >
                         {ratio}
@@ -357,8 +394,8 @@ export default function CustomGeneratePage() {
                         onClick={() => !isGenerating && toggleStyle(style)}
                         className={`cursor-pointer text-sm py-2 px-4 ${
                           selectedStyles.includes(style)
-                            ? 'bg-blue-500 hover:bg-blue-600'
-                            : 'bg-white/10 hover:bg-white/20'
+                            ? "bg-blue-500 hover:bg-blue-600"
+                            : "bg-white/10 hover:bg-white/20"
                         }`}
                       >
                         {style}
@@ -383,7 +420,7 @@ export default function CustomGeneratePage() {
                       Generating Preview...
                     </>
                   ) : isGenerating ? (
-                    '🎨 Generating...'
+                    "🎨 Generating..."
                   ) : (
                     <>
                       <Eye className="w-5 h-5 mr-2" />
@@ -413,16 +450,20 @@ export default function CustomGeneratePage() {
           <div className="mb-12">
             <ProgressTracker
               progress={job.progress}
-              status={job.currentPhase || 'Processing...'}
+              status={job.currentPhase || "Processing..."}
               eta={job.eta}
               imagesGenerated={job.images.length}
-              totalImages={generationMode === 'professional' ? professionalNumImages : numImages}
+              totalImages={
+                generationMode === "professional"
+                  ? professionalNumImages
+                  : numImages
+              }
             />
           </div>
         )}
 
         {/* View Results Button */}
-        {job && job.status === 'complete' && job.images.length > 0 && (
+        {job && job.status === "complete" && job.images.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -445,9 +486,9 @@ export default function CustomGeneratePage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className={`backdrop-blur-md border rounded-lg p-6 text-white ${
-            isSystemReady 
-              ? 'bg-green-500/20 border-green-400/30' 
-              : 'bg-red-500/20 border-red-400/30'
+            isSystemReady
+              ? "bg-green-500/20 border-green-400/30"
+              : "bg-red-500/20 border-red-400/30"
           }`}
         >
           <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
@@ -463,7 +504,7 @@ export default function CustomGeneratePage() {
               </>
             )}
           </h3>
-          
+
           <div className="space-y-4">
             {/* Ollama Status */}
             <div className="flex items-start justify-between gap-4 p-4 rounded-lg bg-black/20">
@@ -471,19 +512,27 @@ export default function CustomGeneratePage() {
                 <div className="flex items-center gap-2 mb-2">
                   <span className="font-semibold">Ollama (Gemma 3 AI)</span>
                   {health?.ollama ? (
-                    <Badge className="bg-green-500 text-white border-0">✅ Connected</Badge>
+                    <Badge className="bg-green-500 text-white border-0">
+                      ✅ Connected
+                    </Badge>
                   ) : (
-                    <Badge className="bg-red-500 text-white border-0">❌ Offline</Badge>
+                    <Badge className="bg-red-500 text-white border-0">
+                      ❌ Offline
+                    </Badge>
                   )}
                 </div>
                 {!health?.ollama && (
                   <div className="text-sm text-gray-300">
                     <p className="mb-1">Start Ollama with:</p>
-                    <code className="bg-black/40 px-3 py-1.5 rounded block">ollama serve</code>
+                    <code className="bg-black/40 px-3 py-1.5 rounded block">
+                      ollama serve
+                    </code>
                   </div>
                 )}
                 {health?.ollama && (
-                  <p className="text-sm text-green-300">Running at http://localhost:11434</p>
+                  <p className="text-sm text-green-300">
+                    Running at http://localhost:11434
+                  </p>
                 )}
               </div>
             </div>
@@ -492,22 +541,34 @@ export default function CustomGeneratePage() {
             <div className="flex items-start justify-between gap-4 p-4 rounded-lg bg-black/20">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="font-semibold">ComfyUI (FIBO Image Generation)</span>
+                  <span className="font-semibold">
+                    ComfyUI (FIBO Image Generation)
+                  </span>
                   {health?.comfyui ? (
-                    <Badge className="bg-green-500 text-white border-0">✅ Connected</Badge>
+                    <Badge className="bg-green-500 text-white border-0">
+                      ✅ Connected
+                    </Badge>
                   ) : (
-                    <Badge className="bg-red-500 text-white border-0">❌ Offline</Badge>
+                    <Badge className="bg-red-500 text-white border-0">
+                      ❌ Offline
+                    </Badge>
                   )}
                 </div>
                 {!health?.comfyui && (
                   <div className="text-sm text-gray-300">
                     <p className="mb-1">Start ComfyUI with:</p>
-                    <code className="bg-black/40 px-3 py-1.5 rounded block mb-1">cd D:\AI\ComfyUI_windows_portable\ComfyUI</code>
-                    <code className="bg-black/40 px-3 py-1.5 rounded block">python main.py</code>
+                    <code className="bg-black/40 px-3 py-1.5 rounded block mb-1">
+                      cd D:\AI\ComfyUI_windows_portable\ComfyUI
+                    </code>
+                    <code className="bg-black/40 px-3 py-1.5 rounded block">
+                      python main.py
+                    </code>
                   </div>
                 )}
                 {health?.comfyui && (
-                  <p className="text-sm text-green-300">Running at http://localhost:8188</p>
+                  <p className="text-sm text-green-300">
+                    Running at http://localhost:8188
+                  </p>
                 )}
               </div>
             </div>
@@ -553,20 +614,20 @@ export default function CustomGeneratePage() {
             settings={{
               numImages,
               aspectRatio,
-              styles: selectedStyles
+              styles: selectedStyles,
             }}
             product={{
-              name: prompt.split(' ').slice(0, 3).join(' '),
+              name: prompt.split(" ").slice(0, 3).join(" "),
               description: prompt,
-              category: 'Custom'
+              category: "Custom",
             }}
             onApprove={handleApproveSimpleSchema}
             onEdit={() => setShowSimplePreview(false)}
             onCancel={() => {
               setShowSimplePreview(false);
               setSimplePreviewSchema(null);
-              setSimpleSystemPrompt('');
-              setSimpleOllamaResponse('');
+              setSimpleSystemPrompt("");
+              setSimpleOllamaResponse("");
             }}
             onRegenerate={handleRegenerateSimpleSchema}
             isGenerating={isGenerating}
